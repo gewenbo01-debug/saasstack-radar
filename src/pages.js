@@ -162,6 +162,7 @@ function layout({ title, description, path = "/", jsonLd = [], bodyHtml, baseUrl
         <a href="/llms.txt">llms.txt</a> ·
         <a href="/.well-known/x402.json">x402</a> ·
         <a href="/mcp">MCP</a> ·
+        <a href="https://glama.ai/mcp/connectors/io.github.gewenbo01-debug/saasstack-radar" rel="noopener">Glama</a> ·
         <a href="${esc(REPO_URL)}">GitHub</a>
       </div>
     </footer>
