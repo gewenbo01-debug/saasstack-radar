@@ -1,0 +1,23 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.gewenbo01-debug/saasstack-radar",
+  "description": "16-vendor SaaS/AI GPU TCO & overage trap calculator + 12-network affiliate minefield auditor ($0.01 x402).",
+  "repository": {
+    "url": "https://github.com/gewenbo01-debug/saasstack-radar",
+    "source": "github"
+  },
+  "version": "1.0.0",
+  "icons": [
+    {
+      "src": "https://saasstack.psyverse.fun/icon.svg",
+      "mimeType": "image/svg+xml",
+      "sizes": ["64x64"]
+    }
+  ],
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://saasstack.psyverse.fun/mcp"
+    }
+  ]
+}

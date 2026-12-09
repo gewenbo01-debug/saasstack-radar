@@ -1,0 +1,27 @@
+{
+  "name": "saasstack-radar",
+  "version": "1.0.0",
+  "description": "2026 SaaS & AI Cloud TCO Calculator, Overage Trap Detector, Affiliate Program Minefield Auditor, Programmatic SEO Directory Kit & x402/MCP Server.",
+  "type": "module",
+  "main": "server.js",
+  "bin": {
+    "saasstack-radar": "bin/cli.mjs"
+  },
+  "scripts": {
+    "start": "node server.js",
+    "test": "node test/verify.mjs"
+  },
+  "keywords": [
+    "saas-pricing",
+    "programmatic-seo",
+    "affiliate-marketing",
+    "gpu-cloud",
+    "vercel-overage",
+    "clerk-pricing",
+    "x402",
+    "mcp",
+    "base-usdc",
+    "indie-hacker"
+  ],
+  "license": "MIT"
+}
