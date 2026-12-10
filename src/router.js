@@ -164,7 +164,7 @@ export async function routeRequest(req, res, deps = {}) {
     return res.end();
   }
 
-  if (pathname === "/api/stack-audit" && method === "GET") {
+  if (pathname === "/api/stack-audit" && (method === "GET" || rawMethod === "POST")) {
     const resourceUrl = `${baseUrl}/api/stack-audit`;
     const description = "Full 16-vendor SaaS/GPU TCO audit, migration playbook & affiliate LTV matrix ($0.01 Base USDC)";
     const sig = extractPaymentHeader(req.headers);
@@ -177,6 +177,9 @@ export async function routeRequest(req, res, deps = {}) {
       });
       return sendJson(res, 402, reqBody, { "PAYMENT-REQUIRED": encodeBase64Json(reqBody) }, isHead);
     }
+
+    const bodyParams = rawMethod === "POST" ? await readJsonBody(req).catch(() => ({})) : {};
+    const params = { ...query, ...bodyParams };
 
     const payment = await verifyAndSettleX402(
       {
@@ -203,7 +206,7 @@ export async function routeRequest(req, res, deps = {}) {
       );
     }
 
-    const result = runStackAnalysis(query, { deep: true });
+    const result = runStackAnalysis(params, { deep: true });
     result.settlement = { txHash: payment.txHash, network: payment.network, payer: payment.payer };
     const encodedResp = encodeBase64Json(payment.settlement || { success: true, txHash: payment.txHash });
     return sendJson(
