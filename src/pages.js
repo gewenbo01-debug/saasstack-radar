@@ -149,9 +149,9 @@ function layout({ title, description, path = "/", jsonLd = [], bodyHtml, baseUrl
       <div class="nav-links">
         <a href="/">TCO Calculator</a>
         <a href="/affiliates">Affiliate Minefields</a>
-        <a href="/#comparisons">12 Comparisons</a>
+        <a href="/#comparisons">${COMPARE_SLUGS.length} Comparisons</a>
         <a href="/#checkout">$29 pSEO Kit</a>
-        <a href="${esc(HUB_URL)}" target="_blank" rel="noopener">$59 All-13 Bundle</a>
+        <a href="${esc(HUB_URL)}" target="_blank" rel="noopener">$59 All-118 Bundle</a>
       </div>
     </nav>
     ${bodyHtml}
