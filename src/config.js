@@ -383,7 +383,15 @@ export const COMPARE_SLUGS = [
       },
       {
         q: "When does keeping Zendesk still make sense?",
-        a: "Only when enterprise procurement mandates SOC2 vendor indemnification and deep legacy CRM phone/CTI integrations out of the box.",
+        a: "Choose Zendesk Suite if enterprise procurement requires SOC2 vendor indemnification, built-in CTI call-center routing, and zero DevOps ownership.",
+      },
+      {
+        q: "How fast can an engineering team deploy self-hosted CeDesk?",
+        a: "Because CeDesk ships as an MIT-licensed container with Postgres, most teams spin up staging on a $5-$8/mo VPS or Railway instance in under 20 minutes.",
+      },
+      {
+        q: "What hidden costs exist when migrating off Zendesk to self-hosted helpdesks?",
+        a: "Budget 2-4 hours for ticket CSV export, inbound MX/DKIM email forwarding, and webhook signature checks—after that, recurring seat fees drop to $0.",
       },
     ],
   },
@@ -405,8 +413,16 @@ export const COMPARE_SLUGS = [
         a: "A typical multi-turn support ticket costs roughly $0.002-$0.005 in direct LLM API tokens—over 99% cheaper than $0.99 per resolution.",
       },
       {
+        q: "When should you still choose Intercom over self-hosted CeDesk?",
+        a: "Choose Intercom if enterprise growth teams need turnkey in-app product tours, mobile SDK push campaigns, and zero-ops managed hosting.",
+      },
+      {
         q: "What should teams verify before migrating from Intercom to self-hosted helpdesk?",
         a: "Ensure automated Postgres backups, inbound email DKIM/DMARC routing, and webhook signature verification are tested before cutover.",
+      },
+      {
+        q: "Can AI agents resolve tickets directly via CeDesk using BYO LLM keys?",
+        a: "Yes—routing routine FAQ tickets through Gemini Flash or DeepSeek with prompt caching keeps cost near $0.002 per resolution with full data ownership.",
       },
     ],
   },

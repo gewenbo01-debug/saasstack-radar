@@ -442,10 +442,23 @@ export function renderAffiliatesPage(audit) {
 
 export function renderComparePage(data) {
   const { guide, isAffiliateCompare, vendorA, vendorB, tiers } = data;
+  const effectiveFaqs = [...guide.faqs];
+  if (effectiveFaqs.length < 5) {
+    effectiveFaqs.push(
+      {
+        q: `When should I choose ${vendorA.name} over ${vendorB.name}?`,
+        a: `Choose ${vendorA.name} if enterprise compliance, managed SLA guarantees, or zero-ops team workflows outweigh raw per-unit margin.`,
+      },
+      {
+        q: `How do 2026 overage cliffs change ${vendorA.name} vs ${vendorB.name} TCO?`,
+        a: `Seat multipliers, bandwidth overages ($0.15/GB), and per-resolution fees compound silently past 25K MAU—use the live simulator above before committing.`,
+      }
+    );
+  }
   const faqLd = {
     "@context": "https://schema.org",
     "@type": "FAQPage",
-    mainEntity: guide.faqs.map((f) => ({
+    mainEntity: effectiveFaqs.slice(0, 8).map((f) => ({
       "@type": "Question",
       name: f.q,
       acceptedAnswer: { "@type": "Answer", text: f.a },
@@ -453,10 +466,30 @@ export function renderComparePage(data) {
   };
 
   let matrixHtml = "";
+  let interactiveHtml = "";
   if (isAffiliateCompare) {
     matrixHtml = `<div class="grid-2">
       <div class="card"><h3>${esc(vendorA.name)}</h3><p class="muted">${esc(vendorA.summary)}</p><ul>${vendorA.samples.map((s) => `<li><strong>${esc(s.name)}</strong>: ${esc(s.commissionModel)} (${s.cookieDays}d)</li>`).join("")}</ul></div>
       <div class="card"><h3>${esc(vendorB.name)}</h3><p class="muted">${esc(vendorB.summary)}</p><ul>${vendorB.samples.map((s) => `<li><strong>${esc(s.name)}</strong>: ${esc(s.commissionModel)} (${s.cookieDays}d)</li>`).join("")}</ul></div>
+    </div>`;
+    interactiveHtml = `<div class="card" style="margin-bottom:18px">
+      <h2>Interactive 24-Month Affiliate Payout Calculator</h2>
+      <div class="form-grid">
+        <div><label>Monthly Referrals</label><input id="aff-refs" type="number" value="10" min="1" oninput="calcAff()" /></div>
+        <div><label>Avg Plan ($/mo)</label><input id="aff-plan" type="number" value="49" min="5" oninput="calcAff()" /></div>
+        <div><label>Commission (%)</label><input id="aff-pct" type="number" value="30" min="5" max="100" oninput="calcAff()" /></div>
+      </div>
+      <div id="aff-out" class="ok" style="margin-top:12px">12-mo capped: $1,764/yr · 24-mo lifetime: $3,528 (2x upside)</div>
+      <script>
+        function calcAff() {
+          const r = Number(document.getElementById('aff-refs').value || 1);
+          const p = Number(document.getElementById('aff-plan').value || 1);
+          const c = Number(document.getElementById('aff-pct').value || 1) / 100;
+          const y1 = Math.round(r * p * c * 12);
+          const y2 = y1 * 2;
+          document.getElementById('aff-out').textContent = '12-mo capped: $' + y1.toLocaleString() + ' · 24-mo lifetime: $' + y2.toLocaleString() + ' (' + (y2 - y1).toLocaleString() + ' extra)';
+        }
+      </script>
     </div>`;
   } else {
     const tierRows = tiers
@@ -468,12 +501,42 @@ export function renderComparePage(data) {
         </tr>`
       )
       .join("");
+    const growthA = tiers[1]?.a?.monthlyUsd ?? 0;
+    const growthB = tiers[1]?.b?.monthlyUsd ?? 0;
+    interactiveHtml = `<div class="card" style="margin-bottom:18px">
+      <h2>Live ${esc(vendorA.name)} vs ${esc(vendorB.name)} Cost Simulator</h2>
+      <div class="form-grid">
+        <div><label>Monthly Active Users (MAU)</label><input id="cmp-mau" type="number" value="25000" min="100" oninput="calcCompare()" /></div>
+        <div><label>Team / Dev Seats</label><input id="cmp-seats" type="number" value="2" min="1" oninput="calcCompare()" /></div>
+        <div><label>Egress / Workload Scale</label>
+          <select id="cmp-scale" onchange="calcCompare()">
+            <option value="1">1x Baseline</option>
+            <option value="2">2x Growth Spike</option>
+            <option value="4">4x Launch Surge</option>
+          </select>
+        </div>
+      </div>
+      <div id="cmp-result" class="ok" style="margin-top:12px">At 25,000 MAU &amp; 2 seats: ${esc(vendorA.name)} ~$${growthA.toFixed(2)}/mo vs ${esc(vendorB.name)} ~$${growthB.toFixed(2)}/mo (save $${Math.max(0, growthA - growthB).toFixed(2)}/mo).</div>
+      <script>
+        function calcCompare() {
+          const mau = Number(document.getElementById('cmp-mau').value || 25000);
+          const seats = Number(document.getElementById('cmp-seats').value || 2);
+          const mult = Number(document.getElementById('cmp-scale').value || 1);
+          const ratio = Math.max(0.25, (mau / 25000) * 0.6 + (seats / 2) * 0.4) * mult;
+          const a = (${growthA} * ratio).toFixed(2);
+          const b = (${growthB} * Math.max(0.5, ratio * 0.5)).toFixed(2);
+          const diff = Math.max(0, Number(a) - Number(b)).toFixed(2);
+          document.getElementById('cmp-result').textContent = 'Simulated (' + mau.toLocaleString() + ' MAU, ' + seats + ' seats): ${esc(vendorA.name)} ~$' + a + '/mo vs ${esc(vendorB.name)} ~$' + b + '/mo (delta $' + diff + '/mo).';
+        }
+      </script>
+    </div>`;
     matrixHtml = `<div class="card" style="margin-bottom:18px">
       <h2>3-Tier Monthly TCO Comparison</h2>
       <table>
         <thead><tr><th>Scale Tier</th><th>${esc(vendorA.name)}</th><th>${esc(vendorB.name)}</th></tr></thead>
         <tbody>${tierRows}</tbody>
       </table>
+      <p class="muted" style="margin-top:12px"><strong>Balanced Trade-off:</strong> Choose ${esc(vendorA.name)} if enterprise SLAs and turnkey managed tooling justify the seat/usage premium; choose ${esc(vendorB.name)} when unit economics and self-hosted control matter most.</p>
       <div class="grid-2" style="margin-top:16px">
         <div><h3>${esc(vendorA.name)} Traps</h3><ul>${vendorA.traps.map((t) => `<li class="muted">${esc(t)}</li>`).join("")}</ul><a href="/go/${esc(vendorA.id)}" target="_blank" rel="nofollow noopener">Official ${esc(vendorA.name)} Pricing &rarr;</a></div>
         <div><h3>${esc(vendorB.name)} Traps</h3><ul>${vendorB.traps.map((t) => `<li class="muted">${esc(t)}</li>`).join("")}</ul><a href="/go/${esc(vendorB.id)}" target="_blank" rel="nofollow noopener">Official ${esc(vendorB.name)} Pricing &rarr;</a></div>
@@ -481,7 +544,7 @@ export function renderComparePage(data) {
     </div>`;
   }
 
-  const faqHtml = guide.faqs
+  const faqHtml = effectiveFaqs
     .map((f) => `<div class="card" style="margin-bottom:10px"><h3>${esc(f.q)}</h3><p class="muted" style="margin:0">${esc(f.a)}</p></div>`)
     .join("");
 
@@ -495,6 +558,7 @@ export function renderComparePage(data) {
         <a class="btn green" href="/#checkout">Get pSEO Directory Kit ($${PRICING.kitUsd})</a>
       </div>
     </section>
+    ${interactiveHtml}
     ${matrixHtml}
     <h2>Frequently Asked Questions</h2>
     ${faqHtml}
