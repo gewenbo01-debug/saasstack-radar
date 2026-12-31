@@ -56,7 +56,7 @@ function testAffiliateMinefieldsAndOutbound() {
 }
 
 function testCompareGuides() {
-  assert.equal(COMPARE_SLUGS.length, 12);
+  assert.equal(COMPARE_SLUGS.length, 14);
   const cmp1 = compareVendorsBySlug("clerk-vs-better-auth");
   assert.equal(cmp1.tiers.length, 3);
   assert.equal(cmp1.tiers[2].a.monthlyUsd > 1400, true);
@@ -64,6 +64,15 @@ function testCompareGuides() {
 
   const cmp2 = compareVendorsBySlug("partnerstack-vs-firstpromoter");
   assert.equal(cmp2.isAffiliateCompare, true);
+
+  const cmp3 = compareVendorsBySlug("zendesk-vs-cedesk-self-hosted");
+  assert.equal(cmp3.tiers.length, 3);
+  assert.equal(cmp3.tiers[1].a.monthlyUsd > 500, true);
+  assert.equal(cmp3.tiers[1].b.monthlyUsd < 20, true);
+
+  const cmp4 = compareVendorsBySlug("intercom-vs-cedesk-self-hosted");
+  assert.equal(cmp4.tiers.length, 3);
+  assert.equal(cmp4.tiers[1].a.monthlyUsd > 400, true);
   console.log("PASS testCompareGuides");
 }
 
@@ -135,6 +144,12 @@ async function testHttpRouterAndCli() {
     assert.equal(cmp.status, 200);
     const cmpHtml = await cmp.text();
     assert.equal(cmpHtml.includes("FAQPage"), true);
+
+    const cmpCedesk = await fetch(`${base}/compare/zendesk-vs-cedesk-self-hosted`);
+    assert.equal(cmpCedesk.status, 200);
+    const cmpCedeskHtml = await cmpCedesk.text();
+    assert.equal(cmpCedeskHtml.includes("CeDesk"), true);
+    assert.equal(cmpCedeskHtml.includes("FAQPage"), true);
 
     const goRes = await fetch(`${base}/go/reclaim-ai`, { redirect: "manual" });
     assert.equal(goRes.status, 302);

@@ -292,7 +292,7 @@ export function renderHomePage({ analysis, affiliateAudit, manifest, baseUrl = C
     </section>
 
     <section id="comparisons" style="margin-bottom:24px">
-      <h2>3. Programmatic 2026 Stack Comparisons (12 Live Pages)</h2>
+      <h2>3. Programmatic 2026 Stack Comparisons (${COMPARE_SLUGS.length} Live Pages)</h2>
       <div class="grid-3">${compareCards}</div>
     </section>
 
@@ -305,7 +305,8 @@ export function renderHomePage({ analysis, affiliateAudit, manifest, baseUrl = C
         <div style="display:flex; flex-wrap:wrap; gap:10px; margin-top:14px">
           <a class="btn green" href="${esc(PAYPAL_KIT_URL)}" target="_blank" rel="noopener">Pay $${PRICING.kitUsd} via PayPal</a>
           <a class="btn secondary" href="${esc(PAYMENT_PORTAL)}" target="_blank" rel="noopener">WeChat / Alipay ($${PRICING.kitUsd})</a>
-          <a class="btn secondary" href="${esc(HUB_URL)}" target="_blank" rel="noopener">All-13 Bundle ($59)</a>
+          <a class="btn secondary" href="https://psyverse.fun/pay?sku=sovereign-ai&amp;src=saasstack#arsenal" target="_blank" rel="noopener">All-118 Bundle ($59 · 120 Tools)</a>
+          <a class="btn secondary" href="${esc(HUB_URL)}/?src=saasstack&amp;tier=starter#bundle-checkout" target="_blank" rel="noopener">$9 Starter Pack</a>
         </div>
       </div>
 

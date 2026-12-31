@@ -364,4 +364,50 @@ export const COMPARE_SLUGS = [
       },
     ],
   },
+  {
+    slug: "zendesk-vs-cedesk-self-hosted",
+    vendorA: "zendesk",
+    vendorB: "cedesk",
+    category: "support",
+    title: "Zendesk vs CeDesk (MIT Self-Hosted) 2026: Seat & Copilot Math",
+    description: "Exact 2026 TCO comparison between Zendesk Suite ($55-$115/agent/mo + $50 AI Copilot add-on) and MIT self-hosted CeDesk ($0/seat + $8 VPS).",
+    verdict: "Replace Zendesk's $139/agent/mo Suite + Copilot bill with MIT-licensed self-hosted CeDesk to save 90%+ as your support team and AI ticket volume scale.",
+    faqs: [
+      {
+        q: "How much does Zendesk cost for a 4-agent team with AI Copilot?",
+        a: "At $89/agent/mo Suite Growth plus $50/agent/mo Copilot add-on and resolution overages, a 4-agent desk easily exceeds $550-$650/month.",
+      },
+      {
+        q: "Does self-hosted CeDesk charge per seat or per AI resolution?",
+        a: "No—CeDesk is MIT-licensed and self-hosted, so adding unlimited agents costs $0 in license fees and AI triage runs at raw BYO LLM token rates.",
+      },
+      {
+        q: "When does keeping Zendesk still make sense?",
+        a: "Only when enterprise procurement mandates SOC2 vendor indemnification and deep legacy CRM phone/CTI integrations out of the box.",
+      },
+    ],
+  },
+  {
+    slug: "intercom-vs-cedesk-self-hosted",
+    vendorA: "intercom",
+    vendorB: "cedesk",
+    category: "support",
+    title: "Intercom + Fin AI vs CeDesk (Self-Hosted) 2026: $0.99/Resolution Trap",
+    description: "Calculate Intercom seat fees ($85/seat/mo) plus $0.99 per Fin AI resolution against self-hosted MIT CeDesk running on a $8/mo container.",
+    verdict: "Intercom's $0.99/resolution Fin tax turns product launch traffic spikes into $500-$1,500/mo bills; self-hosted CeDesk keeps support triage under $20/mo.",
+    faqs: [
+      {
+        q: "Why do Intercom bills spike during a Product Hunt or Hacker News launch?",
+        a: "Fin AI bills $0.99 per resolved conversation on top of seat fees, so 500 launch-week AI resolutions immediately add $495 to that month's invoice.",
+      },
+      {
+        q: "How much cheaper is BYO LLM triage in CeDesk vs Fin AI?",
+        a: "A typical multi-turn support ticket costs roughly $0.002-$0.005 in direct LLM API tokens—over 99% cheaper than $0.99 per resolution.",
+      },
+      {
+        q: "What should teams verify before migrating from Intercom to self-hosted helpdesk?",
+        a: "Ensure automated Postgres backups, inbound email DKIM/DMARC routing, and webhook signature verification are tested before cutover.",
+      },
+    ],
+  },
 ];

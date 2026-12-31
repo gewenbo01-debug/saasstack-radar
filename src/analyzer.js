@@ -4,7 +4,7 @@
  */
 
 import { COMPARE_SLUGS } from "./config.js";
-import { AFFILIATE_PROGRAMS, VENDORS } from "./vendors.js";
+import { AFFILIATE_PROGRAMS, SUPPORT_VENDORS, VENDORS } from "./vendors.js";
 
 function clampInt(val, fallback, min, max) {
   const n = Number(val);
@@ -203,8 +203,8 @@ export function compareVendorsBySlug(slug) {
     };
   }
 
-  const va = VENDORS[guide.vendorA];
-  const vb = VENDORS[guide.vendorB];
+  const va = VENDORS[guide.vendorA] || SUPPORT_VENDORS[guide.vendorA];
+  const vb = VENDORS[guide.vendorB] || SUPPORT_VENDORS[guide.vendorB];
   const matrix = tiers.map((t) => ({
     label: t.label,
     a: va.estimateMonthly(t),

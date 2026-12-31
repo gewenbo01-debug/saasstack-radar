@@ -595,7 +595,85 @@ export function resolveOutboundUrl(vendorId) {
     if (process.env[aff.envKey]) return { url: process.env[aff.envKey], source: "affiliate_env" };
     return { url: aff.officialProgramUrl, source: "official_program" };
   }
-  const vendor = VENDORS[vendorId];
+  const vendor = VENDORS[vendorId] || SUPPORT_VENDORS[vendorId];
   if (vendor) return { url: vendor.pricingUrl, source: "official_pricing" };
   return null;
 }
+
+export const SUPPORT_VENDORS = {
+  zendesk: {
+    id: "zendesk",
+    name: "Zendesk Suite",
+    category: "support",
+    pricingUrl: "https://www.zendesk.com/pricing/",
+    freeLimit: "14-day trial only ($0 permanent free tier discontinued)",
+    basePaidUsd: 55,
+    seatUnit: "$55-$115/agent/mo + $50/agent/mo Copilot add-on",
+    overageSummary: "$1.50-$2.00 per automated AI resolution above small included quota",
+    traps: [
+      "Per-agent seat pricing ($55-$115/agent/mo) multiplies rapidly as support/ops team grows",
+      "Advanced AI / Copilot requires an extra $50/agent/mo add-on on top of Suite seats",
+      "Per-resolution AI billing ($1.50-$2/resolution) creates unpredictable support spikes",
+    ],
+    estimateMonthly({ seats = 2, mau = 25000 }) {
+      const agents = Math.max(2, seats * 2);
+      const ticketsEst = Math.round(mau * 0.02);
+      const seatCost = agents * 89;
+      const aiAddon = agents * 50;
+      const resOverages = Math.max(0, ticketsEst - 100) * 0.15;
+      return {
+        monthlyUsd: Number((seatCost + aiAddon + resOverages).toFixed(2)),
+        plan: `Suite Growth + Copilot (${agents} agents)`,
+        traps: this.traps,
+      };
+    },
+  },
+  intercom: {
+    id: "intercom",
+    name: "Intercom + Fin AI",
+    category: "support",
+    pricingUrl: "https://www.intercom.com/pricing",
+    freeLimit: "14-day trial only",
+    basePaidUsd: 29,
+    seatUnit: "$29-$132/seat/mo + $0.99 per Fin AI resolution",
+    overageSummary: "$0.99 per Fin AI resolution + proactive messaging & WhatsApp surcharges",
+    traps: [
+      "Fin AI charges $0.99 per resolved conversation on top of monthly seat fees",
+      "Advanced workflows & multiple team inboxes jump to $85-$132/seat/mo",
+      "High-volume launch spikes turn customer questions into an uncapped variable bill",
+    ],
+    estimateMonthly({ seats = 2, mau = 25000 }) {
+      const agents = Math.max(2, seats * 2);
+      const finResolutions = Math.round(mau * 0.012);
+      const seatCost = agents * 85;
+      const finCost = finResolutions * 0.99;
+      return {
+        monthlyUsd: Number((seatCost + finCost).toFixed(2)),
+        plan: `Advanced (${agents} seats + ~${finResolutions} Fin resolutions)`,
+        traps: this.traps,
+      };
+    },
+  },
+  cedesk: {
+    id: "cedesk",
+    name: "CeDesk (MIT Self-Hosted)",
+    category: "support",
+    pricingUrl: "https://github.com/Cevanos/CeDesk",
+    freeLimit: "MIT open-source license ($0/seat forever)",
+    basePaidUsd: 0,
+    seatUnit: "$0/seat license (runs on $5-$15/mo VPS or Railway + BYO LLM)",
+    overageSummary: "$0 per-resolution markup; pay only raw VPS + LLM tokens (~$0.002/ticket)",
+    traps: [
+      "Self-hosted deployment requires managing your own Docker/Postgres backups and SMTP/webhook keys",
+    ],
+    estimateMonthly({ mau = 25000 }) {
+      const infra = mau >= 100000 ? 20 : 8;
+      const llmTokens = Number(((mau * 0.012) * 0.003).toFixed(2));
+      return {
+        monthlyUsd: Number((infra + llmTokens).toFixed(2)),
+        plan: `MIT Self-Hosted ($${infra} VPS + BYO LLM)`,
+        traps: this.traps,
+      };
+    },
+  },
+};
