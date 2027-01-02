@@ -1,5 +1,7 @@
 # SaaSStack Radar · 2026 Cloud/GPU TCO & Affiliate Minefield Auditor
 
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-gewenbo01-debug-saasstack-radar-aa3a75c1/badge.svg)](https://www.tensorblock.co/mcp/servers/github-gewenbo01-debug-saasstack-radar-aa3a75c1)
+
 Compare **16 verified Cloud, DB, Auth & AI GPU vendors** (Vercel, Cloudflare, Railway, Fly.io, Render, Supabase, Neon, Turso, Clerk, BetterAuth, Vast.ai, RunPod, Modal, Replicate, Together AI, Fireworks AI), audit **12 B2B SaaS/AI affiliate programs** for 12-month commission caps and credit-only traps, or deploy the **$29 SaaSStack pSEO + Directory Boilerplate Kit**.
 
 ## Links
